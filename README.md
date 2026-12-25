@@ -28,18 +28,17 @@ Research Paper Accepted and Presented @ 2026 IEEE MIT URTC
 ```
 radai/
 ├── pipeline/
-│   ├── radai.py                   Main pipeline — processes all cases in bulk
-│   ├── caption_style.py           Caption format (cyan label + black bar)
-│   ├── educational_text.py        Educational expansions for every radiologist label
-│   ├── build_educational_videos.py  Advanced dual-panel video builder with heatmaps
-│   └── evaluate_videos.py         Clinical accuracy evaluation (NSS, AUC, KL, DTp, SIM, ARO)
+│   ├── radai.py                     Main pipeline — processes all cases in bulk
+│   ├── caption_style.py             Caption format (cyan label + black bar)
+│   ├── educational_text.py          Educational expansions for every radiologist label
+│   └── build_educational_videos.py  Advanced dual-panel video builder with heatmaps
 ├── demo/
-│   ├── demo.py                    MIT portfolio demo — runs one case live
-│   ├── prep.py                    Pre-generates TTS audio cache (run once before demo)
-│   └── run_test.py                Single-case test runner
+│   ├── demo.py                      MIT portfolio demo — runs one case live
+│   ├── prep.py                      Pre-generates TTS audio cache (run once before demo)
+│   └── run_test.py                  Single-case test runner
 ├── research/
-│   ├── radai_model.py             MedGaze transformer model (runs on Colab/GPU)
-│   └── scifairreverseengineer.py  Evaluation and scoring scripts
+│   ├── radai_model.py               MedGaze transformer model (runs on Colab/GPU)
+│   └── scifairreverseengineer.py    Evaluation and scoring scripts
 ├── docs/
 │   └── architecture_diagram.png
 ├── requirements.txt
@@ -131,26 +130,32 @@ Change the `FOLDER` variable at the top of `run_test.py` to run a different case
 
 ---
 
-## Evaluating output videos
+## Evaluation
 
-```bash
-cd pipeline
-python evaluate_videos.py
-```
+Evaluation is described fully in the paper. Two aspects are assessed:
 
-Runs six clinical accuracy metrics against each output video:
+**1. Anatomical correctness of the demonstrated search**
 
-| Metric | Measures |
-|--------|----------|
-| NSS    | Normalised Scanpath Saliency — how well gaze aligns with salient regions |
-| AUC    | Area under the ROC curve for fixation prediction |
-| KL     | KL-divergence of gaze vs uniform — concentration of attention |
-| DTp    | Dwell-time proportion on the finding region |
-| SIM    | Similarity / histogram intersection with visual saliency |
-| ARO    | Anatomical ROI overlap — gaze in the expected anatomical region |
+For each narrated segment, a ChestX-Det segmentation model identifies the expected anatomical region for that finding (e.g. cardiac silhouette for cardiomegaly, basal zones for effusion). A segment is marked successful when the majority of its dwell-weighted gaze falls inside that region.
 
-Pass thresholds are drawn from the eye-tracking literature (Kundel 1978, Krupinski 2006,
-Judd 2009, Bylinskii 2018).
+Evaluated on 97 cases from EGD-CXR (347 narrated segments):
+
+| Condition | Success rate |
+|---|---|
+| RadAI (predicted grounding) | 60% |
+| Random interval baseline | 46% |
+| True report timing (ceiling) | 57% |
+
+The predicted grounding already performs at the level the annotations allow — no further gain is available from better temporal alignment alone.
+
+**2. Instructional design conformance**
+
+| Measure | Value |
+|---|---|
+| Mean segment duration | 8.2 s |
+| Mean total video duration | 31.9 s |
+| Flesch-Kincaid grade level | 13.5 (appropriate for clinical trainees) |
+| Silent runtime | < 1% |
 
 ---
 
