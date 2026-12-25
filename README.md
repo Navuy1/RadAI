@@ -59,8 +59,8 @@ radai/
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/radai.git
-cd radai
+git clone https://github.com/Navuy1/RadAI.git
+cd RadAI
 pip install -r requirements.txt
 ```
 
