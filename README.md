@@ -5,7 +5,7 @@ and automatically generates educational videos. Each video shows the radiologist
 visual attention (a heatmap) synchronized with AI-narrated explanations of every
 finding they dictated.
 
-Submitted to the MIT Maker Portfolio, 2026.
+Research Paper Accepted and Presented @ 2026 IEEE MIT URTC
 
 ---
 
